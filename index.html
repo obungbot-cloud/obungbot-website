@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <title>OBUNG — Official</title>
+  <meta name="description" content="OBUNG Official — Play beyond limits.">
+  <style>
+    :root{--bg:#080d18;--panel:#101a2b;--blue:#48a8ff;--cyan:#8bd7ff;--white:#f4f8ff;--muted:#9aabc2}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1100px,90%);margin:auto}
+    header{position:sticky;top:0;z-index:5;background:#080d18eF;border-bottom:1px solid #ffffff12;backdrop-filter:blur(14px)}
+    nav{height:70px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:950;letter-spacing:.18em;font-size:21px}.brand span{color:var(--blue)}
+    .links{display:flex;gap:25px;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--muted)}.links a:hover{color:white}
+    .hero{min-height:610px;display:flex;align-items:center;position:relative;overflow:hidden;border-bottom:1px solid #ffffff12}
+    .hero:before{content:"";position:absolute;width:600px;height:600px;right:-100px;top:10px;background:radial-gradient(circle,#1479d455,transparent 68%);filter:blur(15px)}
+    .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,#48a8ff0a 40.2%,transparent 40.5%),linear-gradient(25deg,transparent 70%,#48a8ff0a 70.2%,transparent 70.5%);pointer-events:none}
+    .hero-inner{position:relative;z-index:1;padding:80px 0}.eyebrow{color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:.32em}
+    h1{font-size:clamp(58px,12vw,118px);line-height:.88;letter-spacing:-.07em;margin:22px 0 20px;font-weight:1000}
+    h1 span{color:var(--blue)}.lead{max-width:480px;color:var(--muted);line-height:1.9;font-size:15px}
+    .actions{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}.btn{padding:14px 22px;border:1px solid #ffffff30;font-size:11px;font-weight:900;letter-spacing:.13em;display:inline-block}
+    .btn.primary{background:var(--blue);border-color:var(--blue);color:#06101d}.btn:hover{transform:translateY(-2px)}
+    .hero-mark{position:absolute;right:4%;top:50%;transform:translateY(-50%);font-size:clamp(150px,30vw,360px);font-weight:1000;color:#ffffff08;letter-spacing:-.12em;user-select:none}
+    section{padding:90px 0}.section-top{display:flex;justify-content:space-between;align-items:end;margin-bottom:30px;gap:20px}
+    .kicker{color:var(--blue);font-size:10px;font-weight:900;letter-spacing:.25em}.section-title{font-size:34px;letter-spacing:-.04em;margin:8px 0 0}.section-note{color:var(--muted);font-size:12px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:linear-gradient(145deg,#142238,#0d1524);border:1px solid #ffffff12;padding:24px;min-height:175px}
+    .tag{font-size:9px;letter-spacing:.18em;color:var(--cyan);font-weight:900}.card h3{font-size:18px;margin:17px 0 9px}.card p{font-size:12px;line-height:1.8;color:var(--muted);margin:0}
+    .about{background:linear-gradient(120deg,#0c1728,#0a101c)}.about-box{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+    .about-copy{color:var(--muted);line-height:2;font-size:14px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{padding:25px;background:#ffffff08;border:1px solid #ffffff12}.stat strong{font-size:30px;color:var(--blue);display:block}.stat small{color:var(--muted);letter-spacing:.12em;font-size:9px}
+    .member{min-height:160px;display:flex;flex-direction:column;justify-content:end;background:linear-gradient(145deg,#1b3554,#0d1727);border:1px solid #ffffff15;padding:20px}.member .num{font-size:11px;color:var(--cyan);letter-spacing:.2em}.member strong{font-size:20px;margin-top:8px}.member small{color:var(--muted);margin-top:4px}
+    .contact{background:linear-gradient(120deg,#10223a,#0a101c);text-align:center}.contact p{color:var(--muted);font-size:13px;line-height:1.9}
+    footer{padding:28px 0;border-top:1px solid #ffffff12;color:#73849c;font-size:10px;letter-spacing:.12em}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:700px){.links{gap:12px;font-size:9px}.hero{min-height:570px}.hero-mark{right:-10%;top:28%;font-size:210px}.grid{grid-template-columns:1fr}.about-box{grid-template-columns:1fr}.section-top{align-items:start;flex-direction:column}section{padding:68px 0}.brand{font-size:18px}}
+  </style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <a class="brand" href="#">OBUNG<span>.</span></a>
+  <div class="links"><a href="#news">NEWS</a><a href="#about">ABOUT</a><a href="#members">MEMBERS</a><a href="#contact">CONTACT</a></div>
+</nav></div></header>
+<main>
+  <section class="hero"><div class="wrap hero-inner">
+    <div class="eyebrow">OFFICIAL TEAM WEBSITE</div>
+    <h1>PLAY<br><span>BEYOND.</span></h1>
+    <p class="lead">限界を決めない。仲間と挑み、最高のプレイを追求する。<br>Welcome to the official OBUNG website.</p>
+    <div class="actions"><a class="btn primary" href="#about">DISCOVER MORE ↗</a><a class="btn" href="#news">LATEST NEWS</a></div>
+  </div><div class="hero-mark">O</div></section>
+  <section id="news"><div class="wrap">
+    <div class="section-top"><div><div class="kicker">01 / UPDATES</div><h2 class="section-title">LATEST NEWS</h2></div><div class="section-note">最新のお知らせ</div></div>
+    <div class="grid">
+      <article class="card"><div class="tag">2026.12.07 / INFO</div><h3>サイトを公開しました</h3><p>OBUNGの公式ウェブサイトへようこそ。ここから最新情報を発信していきます。</p></article>
+      <article class="card"><div class="tag">COMING SOON</div><h3>新しい情報を準備中</h3><p>イベントや活動のお知らせを、こちらに掲載する予定です。</p></article>
+      <article class="card"><div class="tag">COMING SOON</div><h3>アップデート予定</h3><p>メンバー情報や活動内容を順次追加していきます。</p></article>
+    </div>
+  </div></section>
+  <section class="about" id="about"><div class="wrap about-box">
+    <div><div class="kicker">02 / WHO WE ARE</div><h2 class="section-title">ABOUT OBUNG</h2><p class="about-copy">OBUNGは、ゲームを楽しみながら成長し、仲間と新しい挑戦を続けるチームをイメージしたプロジェクトです。<br><br>ここにチームの理念、活動内容、目標などを自由に掲載できます。</p></div>
+    <div class="stats"><div class="stat"><strong>01</strong><small>ONE TEAM</small></div><div class="stat"><strong>∞</strong><small>POSSIBILITIES</small></div><div class="stat"><strong>100%</strong><small>PASSION</small></div><div class="stat"><strong>2026</strong><small>ESTABLISHED</small></div></div>
+  </div></section>
+  <section id="members"><div class="wrap">
+    <div class="section-top"><div><div class="kicker">03 / THE TEAM</div><h2 class="section-title">MEMBERS</h2></div><div class="section-note">チームメンバー</div></div>
+    <div class="grid">
+      <div class="member"><span class="num">MEMBER 01</span><strong>OWNER</strong><small>チームオーナー</small></div>
+      <div class="member"><span class="num">MEMBER 02</span><strong>ADMIN</strong><small>管理メンバー</small></div>
+      <div class="member"><span class="num">MEMBER 03</span><strong>PLAYER</strong><small>プレイヤー</small></div>
+    </div>
+  </div></section>
+  <section class="contact" id="contact"><div class="wrap"><div class="kicker">04 / GET IN TOUCH</div><h2 class="section-title">JOIN THE NEXT MOVE.</h2><p>参加方法やお問い合わせ先をここに追加できます。</p><a class="btn primary" href="https://github.com/obungsub">VISIT OUR GITHUB ↗</a></div></section>
+</main>
+<footer><div class="wrap foot"><span>© 2026 OBUNG. ALL RIGHTS RESERVED.</span><span>DESIGNED FOR THE NEXT GENERATION.</span></div></footer>
+</body>
+</html>
