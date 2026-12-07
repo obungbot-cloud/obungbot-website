@@ -1,73 +1,103 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080d18">
-  <title>OBUNG — Official</title>
-  <meta name="description" content="OBUNG Official — Play beyond limits.">
-  <style>
-    :root{--bg:#080d18;--panel:#101a2b;--blue:#48a8ff;--cyan:#8bd7ff;--white:#f4f8ff;--muted:#9aabc2}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    a{color:inherit;text-decoration:none}.wrap{width:min(1100px,90%);margin:auto}
-    header{position:sticky;top:0;z-index:5;background:#080d18eF;border-bottom:1px solid #ffffff12;backdrop-filter:blur(14px)}
-    nav{height:70px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:950;letter-spacing:.18em;font-size:21px}.brand span{color:var(--blue)}
-    .links{display:flex;gap:25px;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--muted)}.links a:hover{color:white}
-    .hero{min-height:610px;display:flex;align-items:center;position:relative;overflow:hidden;border-bottom:1px solid #ffffff12}
-    .hero:before{content:"";position:absolute;width:600px;height:600px;right:-100px;top:10px;background:radial-gradient(circle,#1479d455,transparent 68%);filter:blur(15px)}
-    .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,#48a8ff0a 40.2%,transparent 40.5%),linear-gradient(25deg,transparent 70%,#48a8ff0a 70.2%,transparent 70.5%);pointer-events:none}
-    .hero-inner{position:relative;z-index:1;padding:80px 0}.eyebrow{color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:.32em}
-    h1{font-size:clamp(58px,12vw,118px);line-height:.88;letter-spacing:-.07em;margin:22px 0 20px;font-weight:1000}
-    h1 span{color:var(--blue)}.lead{max-width:480px;color:var(--muted);line-height:1.9;font-size:15px}
-    .actions{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}.btn{padding:14px 22px;border:1px solid #ffffff30;font-size:11px;font-weight:900;letter-spacing:.13em;display:inline-block}
-    .btn.primary{background:var(--blue);border-color:var(--blue);color:#06101d}.btn:hover{transform:translateY(-2px)}
-    .hero-mark{position:absolute;right:4%;top:50%;transform:translateY(-50%);font-size:clamp(150px,30vw,360px);font-weight:1000;color:#ffffff08;letter-spacing:-.12em;user-select:none}
-    section{padding:90px 0}.section-top{display:flex;justify-content:space-between;align-items:end;margin-bottom:30px;gap:20px}
-    .kicker{color:var(--blue);font-size:10px;font-weight:900;letter-spacing:.25em}.section-title{font-size:34px;letter-spacing:-.04em;margin:8px 0 0}.section-note{color:var(--muted);font-size:12px}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:linear-gradient(145deg,#142238,#0d1524);border:1px solid #ffffff12;padding:24px;min-height:175px}
-    .tag{font-size:9px;letter-spacing:.18em;color:var(--cyan);font-weight:900}.card h3{font-size:18px;margin:17px 0 9px}.card p{font-size:12px;line-height:1.8;color:var(--muted);margin:0}
-    .about{background:linear-gradient(120deg,#0c1728,#0a101c)}.about-box{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
-    .about-copy{color:var(--muted);line-height:2;font-size:14px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{padding:25px;background:#ffffff08;border:1px solid #ffffff12}.stat strong{font-size:30px;color:var(--blue);display:block}.stat small{color:var(--muted);letter-spacing:.12em;font-size:9px}
-    .member{min-height:160px;display:flex;flex-direction:column;justify-content:end;background:linear-gradient(145deg,#1b3554,#0d1727);border:1px solid #ffffff15;padding:20px}.member .num{font-size:11px;color:var(--cyan);letter-spacing:.2em}.member strong{font-size:20px;margin-top:8px}.member small{color:var(--muted);margin-top:4px}
-    .contact{background:linear-gradient(120deg,#10223a,#0a101c);text-align:center}.contact p{color:var(--muted);font-size:13px;line-height:1.9}
-    footer{padding:28px 0;border-top:1px solid #ffffff12;color:#73849c;font-size:10px;letter-spacing:.12em}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-    @media(max-width:700px){.links{gap:12px;font-size:9px}.hero{min-height:570px}.hero-mark{right:-10%;top:28%;font-size:210px}.grid{grid-template-columns:1fr}.about-box{grid-template-columns:1fr}.section-top{align-items:start;flex-direction:column}section{padding:68px 0}.brand{font-size:18px}}
-  </style>
-</head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18"><title>ObungBot — Dashboard</title>
+<style>
+:root{--bg:#080d18;--side:#0b1220;--panel:#101b2d;--panel2:#14233a;--line:#ffffff14;--text:#f3f7ff;--muted:#8fa2bd;--blue:#4aa8ff;--green:#42d39b;--red:#ff6b78;--yellow:#ffc766}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}
+.layout{min-height:100vh;display:grid;grid-template-columns:245px 1fr}.sidebar{background:var(--side);border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:26px}.brand{font-weight:950;letter-spacing:.13em;font-size:20px;padding:4px 10px}.brand b{color:var(--blue)}.server{margin:0 8px;padding:12px;background:#ffffff08;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:11px}.server strong{display:block;color:var(--text);font-size:13px;margin-bottom:5px}.nav-label{font-size:9px;color:#657994;letter-spacing:.2em;font-weight:900;padding:0 12px 8px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:var(--muted);text-align:left;padding:12px;border-radius:9px;font-size:13px;display:flex;gap:12px;align-items:center}.nav button:hover,.nav button.active{background:#1b3554;color:white}.nav button.active{box-shadow:inset 3px 0 var(--blue)}.ico{width:18px;text-align:center;color:var(--blue)}.side-bottom{margin-top:auto;color:#657994;font-size:10px;padding:10px}
+main{min-width:0}.topbar{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;background:#080d18cc;position:sticky;top:0;z-index:3;backdrop-filter:blur(12px)}.crumb{font-size:12px;color:var(--muted)}.crumb strong{color:white}.profile{display:flex;align-items:center;gap:10px;font-size:12px}.avatar{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#4aa8ff,#174b86);display:grid;place-items:center;font-weight:900}
+.content{padding:34px;max-width:1250px;margin:auto}.heading{display:flex;justify-content:space-between;align-items:start;gap:20px;margin-bottom:26px}.eyebrow{color:var(--blue);font-size:10px;letter-spacing:.22em;font-weight:900}.heading h1{font-size:28px;margin:8px 0 6px;letter-spacing:-.04em}.sub{color:var(--muted);font-size:12px}.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #42d39b44;color:var(--green);background:#42d39b12;padding:7px 10px;border-radius:99px;font-size:10px;font-weight:800}.dot{width:6px;height:6px;background:currentColor;border-radius:50%}
+.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:linear-gradient(145deg,var(--panel),#0d1625);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}.stat-label{font-size:11px;color:var(--muted)}.stat-value{font-size:29px;font-weight:850;margin:12px 0 5px;letter-spacing:-.04em}.stat-foot{font-size:10px;color:var(--muted)}.blue{color:var(--blue)}.green{color:var(--green)}.yellow{color:var(--yellow)}
+.two{grid-template-columns:1.35fr 1fr}.card-title{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin-bottom:17px}.card-title small{font-size:10px;color:var(--muted);font-weight:500}.activity{display:grid;gap:0}.activity-row{padding:13px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-size:12px}.activity-row span:last-child{color:var(--muted);font-size:10px}.bar{height:7px;background:#ffffff12;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2688ee,#78caff);border-radius:20px}.mission{padding:14px 0;border-top:1px solid var(--line)}.mission-head{display:flex;justify-content:space-between;font-size:12px;margin-bottom:10px}.mission-head small{color:var(--muted)}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}.table{width:100%;border-collapse:collapse;min-width:500px}.table th,.table td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);font-size:12px}.table th{color:var(--muted);font-size:10px;font-weight:700;background:#ffffff05}.table tr:last-child td{border-bottom:0}.tag{font-size:9px;border-radius:99px;padding:5px 8px;background:#4aa8ff18;color:var(--blue);font-weight:800}.btn{border:1px solid var(--line);background:#ffffff08;color:white;border-radius:8px;padding:9px 13px;font-size:11px;font-weight:800}.btn.primary{background:var(--blue);color:#07111e;border-color:var(--blue)}.btn.danger{color:var(--red);border-color:#ff6b7844}.btn:hover{filter:brightness(1.12)}.actions{display:flex;gap:8px;flex-wrap:wrap}.settings-list{display:grid;gap:0}.setting{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:17px 0;border-top:1px solid var(--line)}.setting strong{font-size:12px;display:block}.setting small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.switch{width:40px;height:23px;border-radius:30px;border:0;background:#33445b;padding:3px;flex-shrink:0}.switch:after{content:"";display:block;width:17px;height:17px;border-radius:50%;background:white;transition:.2s}.switch.on{background:var(--blue)}.switch.on:after{transform:translateX(17px)}.field{display:grid;gap:7px;margin:14px 0}.field label{font-size:11px;color:var(--muted)}.field input,.field select{background:#080f1b;border:1px solid var(--line);border-radius:8px;color:white;padding:11px;width:100%}.notice{border:1px solid #ffc76644;background:#ffc7660d;color:#e8c98e;border-radius:10px;padding:12px 14px;font-size:11px;line-height:1.7;margin-bottom:18px}.hidden{display:none!important}.mobile-menu{display:none}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:fixed;z-index:10;left:-260px;top:0;bottom:0;width:245px;transition:.2s}.sidebar.open{left:0}.mobile-menu{display:inline-block}.topbar{padding:0 18px}.content{padding:24px 18px}.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.heading h1{font-size:24px}}
+@media(max-width:430px){.stats{gap:9px}.card{padding:15px}.stat-value{font-size:24px}.heading{flex-direction:column}}
+</style></head>
 <body>
-<header><div class="wrap"><nav>
-  <a class="brand" href="#">OBUNG<span>.</span></a>
-  <div class="links"><a href="#news">NEWS</a><a href="#about">ABOUT</a><a href="#members">MEMBERS</a><a href="#contact">CONTACT</a></div>
-</nav></div></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+ <div class="brand">OBUNG<b>BOT</b></div>
+ <div class="server"><strong>ObungBot Control Center</strong>Discord Server · Admin Panel</div>
+ <div><div class="nav-label">MAIN MENU</div><nav class="nav">
+ <button class="active" data-page="overview"><span class="ico">▦</span>Overview</button>
+ <button data-page="points"><span class="ico">✦</span>Points</button>
+ <button data-page="missions"><span class="ico">◎</span>Missions</button>
+ <button data-page="roulette"><span class="ico">◈</span>Roulette</button>
+ </nav></div>
+ <div><div class="nav-label">MANAGEMENT</div><nav class="nav">
+ <button data-page="moderation"><span class="ico">⌁</span>Moderation</button>
+ <button data-page="settings"><span class="ico">⚙</span>Settings</button>
+ </nav></div>
+ <div class="side-bottom">OBUNGBOT DASHBOARD · v0.1<br>Made by obungdao</div>
+</aside>
 <main>
-  <section class="hero"><div class="wrap hero-inner">
-    <div class="eyebrow">OFFICIAL TEAM WEBSITE</div>
-    <h1>PLAY<br><span>BEYOND.</span></h1>
-    <p class="lead">限界を決めない。仲間と挑み、最高のプレイを追求する。<br>Welcome to the official OBUNG website.</p>
-    <div class="actions"><a class="btn primary" href="#about">DISCOVER MORE ↗</a><a class="btn" href="#news">LATEST NEWS</a></div>
-  </div><div class="hero-mark">O</div></section>
-  <section id="news"><div class="wrap">
-    <div class="section-top"><div><div class="kicker">01 / UPDATES</div><h2 class="section-title">LATEST NEWS</h2></div><div class="section-note">最新のお知らせ</div></div>
-    <div class="grid">
-      <article class="card"><div class="tag">2026.12.07 / INFO</div><h3>サイトを公開しました</h3><p>OBUNGの公式ウェブサイトへようこそ。ここから最新情報を発信していきます。</p></article>
-      <article class="card"><div class="tag">COMING SOON</div><h3>新しい情報を準備中</h3><p>イベントや活動のお知らせを、こちらに掲載する予定です。</p></article>
-      <article class="card"><div class="tag">COMING SOON</div><h3>アップデート予定</h3><p>メンバー情報や活動内容を順次追加していきます。</p></article>
+ <header class="topbar"><div style="display:flex;align-items:center;gap:13px"><button class="btn mobile-menu" id="menu">☰</button><div class="crumb">OBUNGBOT / <strong id="crumb">OVERVIEW</strong></div></div><div class="profile"><span class="pill"><i class="dot"></i> DEMO MODE</span><div class="avatar">O</div><strong>Admin</strong></div></header>
+ <div class="content">
+  <section class="page" id="overview">
+   <div class="heading"><div><div class="eyebrow">CONTROL CENTER</div><h1>Dashboard Overview</h1><div class="sub">ObungBotの状態とサーバー情報</div></div><span class="pill"><i class="dot"></i> ONLINE · DEMO</span></div>
+   <div class="grid stats">
+    <div class="card"><div class="stat-label">BOT STATUS</div><div class="stat-value green">ONLINE</div><div class="stat-foot">デモ表示 · 実際の接続未設定</div></div>
+    <div class="card"><div class="stat-label">TOTAL MEMBERS</div><div class="stat-value">1,284</div><div class="stat-foot">サンプルデータ</div></div>
+    <div class="card"><div class="stat-label">POINTS ISSUED</div><div class="stat-value blue">48,520</div><div class="stat-foot">サンプルデータ · PT</div></div>
+    <div class="card"><div class="stat-label">MISSIONS COMPLETED</div><div class="stat-value yellow">326</div><div class="stat-foot">サンプルデータ</div></div>
+   </div>
+   <div class="grid two">
+    <div class="card"><div class="card-title">Recent Activity <small>最近のアクティビティ</small></div><div class="activity">
+     <div class="activity-row"><span>⭐ Member_A がミッションを達成</span><span>5分前</span></div><div class="activity-row"><span>🎟️ Member_B がルーレットを利用</span><span>18分前</span></div><div class="activity-row"><span>✅ 新しいメンバーが認証</span><span>32分前</span></div><div class="activity-row"><span>🏆 Member_C にポイントを付与</span><span>1時間前</span></div>
+    </div></div>
+    <div class="card"><div class="card-title">Mission Progress <small>進捗サンプル</small></div>
+     <div class="mission"><div class="mission-head"><span>メッセージ10回</span><small>72%</small></div><div class="bar"><i style="width:72%"></i></div></div>
+     <div class="mission"><div class="mission-head"><span>VC参加10回</span><small>48%</small></div><div class="bar"><i style="width:48%"></i></div></div>
+     <div class="mission"><div class="mission-head"><span>管理者とゲーム</span><small>25%</small></div><div class="bar"><i style="width:25%"></i></div></div>
     </div>
-  </div></section>
-  <section class="about" id="about"><div class="wrap about-box">
-    <div><div class="kicker">02 / WHO WE ARE</div><h2 class="section-title">ABOUT OBUNG</h2><p class="about-copy">OBUNGは、ゲームを楽しみながら成長し、仲間と新しい挑戦を続けるチームをイメージしたプロジェクトです。<br><br>ここにチームの理念、活動内容、目標などを自由に掲載できます。</p></div>
-    <div class="stats"><div class="stat"><strong>01</strong><small>ONE TEAM</small></div><div class="stat"><strong>∞</strong><small>POSSIBILITIES</small></div><div class="stat"><strong>100%</strong><small>PASSION</small></div><div class="stat"><strong>2026</strong><small>ESTABLISHED</small></div></div>
-  </div></section>
-  <section id="members"><div class="wrap">
-    <div class="section-top"><div><div class="kicker">03 / THE TEAM</div><h2 class="section-title">MEMBERS</h2></div><div class="section-note">チームメンバー</div></div>
-    <div class="grid">
-      <div class="member"><span class="num">MEMBER 01</span><strong>OWNER</strong><small>チームオーナー</small></div>
-      <div class="member"><span class="num">MEMBER 02</span><strong>ADMIN</strong><small>管理メンバー</small></div>
-      <div class="member"><span class="num">MEMBER 03</span><strong>PLAYER</strong><small>プレイヤー</small></div>
-    </div>
-  </div></section>
-  <section class="contact" id="contact"><div class="wrap"><div class="kicker">04 / GET IN TOUCH</div><h2 class="section-title">JOIN THE NEXT MOVE.</h2><p>参加方法やお問い合わせ先をここに追加できます。</p><a class="btn primary" href="https://github.com/obungsub">VISIT OUR GITHUB ↗</a></div></section>
-</main>
-<footer><div class="wrap foot"><span>© 2026 OBUNG. ALL RIGHTS RESERVED.</span><span>DESIGNED FOR THE NEXT GENERATION.</span></div></footer>
-</body>
-</html>
+   </div>
+  </section>
+  <section class="page hidden" id="points">
+   <div class="heading"><div><div class="eyebrow">MEMBER MANAGEMENT</div><h1>Points</h1><div class="sub">メンバーのポイントを確認・管理</div></div><button class="btn primary" onclick="alert('実際のポイント変更はBot API連携後に有効になります')">＋ ポイント付与</button></div>
+   <div class="notice">現在は画面デザイン確認用のデモデータです。実際のDiscordメンバーやポイントDBとはまだ接続されていません。</div>
+   <div class="card"><div class="card-title">Member Points <small>3 sample members</small></div><div class="table-wrap"><table class="table"><thead><tr><th>MEMBER</th><th>POINTS</th><th>MISSIONS</th><th>STATUS</th></tr></thead><tbody><tr><td>Member_A</td><td class="blue">1,250 pt</td><td>8 / 10</td><td><span class="tag">ACTIVE</span></td></tr><tr><td>Member_B</td><td class="blue">850 pt</td><td>5 / 10</td><td><span class="tag">ACTIVE</span></td></tr><tr><td>Member_C</td><td class="blue">2,100 pt</td><td>10 / 10</td><td><span class="tag">COMPLETE</span></td></tr></tbody></table></div></div>
+  </section>
+  <section class="page hidden" id="missions">
+   <div class="heading"><div><div class="eyebrow">TASK CONFIGURATION</div><h1>Missions</h1><div class="sub">ミッション内容と報酬の管理</div></div><button class="btn primary" onclick="alert('ミッション追加はAPI連携後に有効になります')">＋ ミッション追加</button></div>
+   <div class="notice">既存のObungBot仕様をもとにした仮表示です。現在の進捗や報酬設定を変更してもBotには反映されません。</div>
+   <div class="card"><div class="card-title">Mission Settings</div>
+    <div class="setting"><div><strong>メッセージを10回送信</strong><small>報酬：5 pt · 目標：10回</small></div><span class="tag">ENABLED</span></div>
+    <div class="setting"><div><strong>ボイスチャンネルに10回参加</strong><small>報酬：5 pt · 目標：10回</small></div><span class="tag">ENABLED</span></div>
+    <div class="setting"><div><strong>管理者とゲームをプレイ</strong><small>報酬：10 pt</small></div><span class="tag">ENABLED</span></div>
+   </div>
+  </section>
+  <section class="page hidden" id="roulette">
+   <div class="heading"><div><div class="eyebrow">REWARD SYSTEM</div><h1>Roulette</h1><div class="sub">ポイントルーレットの設定</div></div></div>
+   <div class="notice">現在の仕様値を表示しています。確率・消費ポイントの変更はBot本体とのAPI連携後に反映されます。</div>
+   <div class="grid stats"><div class="card"><div class="stat-label">SPIN COST</div><div class="stat-value blue">500 pt</div><div class="stat-foot">1回あたりの消費ポイント</div></div><div class="card"><div class="stat-label">CLAIM LIMIT</div><div class="stat-value">3 DAYS</div><div class="stat-foot">当選後の受け取り期限</div></div></div>
+   <div class="card"><div class="card-title">Prize Configuration</div><div class="table-wrap"><table class="table"><thead><tr><th>PRIZE</th><th>WEIGHT</th></tr></thead><tbody><tr><td>レジェンドキーバンドル</td><td>1.0</td></tr><tr><td>ウルトラキーバンドル</td><td>5.0</td></tr><tr><td>バンドル類どれか1つ</td><td>10.0</td></tr><tr><td>スキンケース3つ</td><td>20.5</td></tr><tr><td>スキンケース1つ</td><td>62.5</td></tr><tr><td>はずれ</td><td>1.0</td></tr></tbody></table></div></div>
+  </section>
+  <section class="page hidden" id="moderation">
+   <div class="heading"><div><div class="eyebrow">SERVER SAFETY</div><h1>Moderation</h1><div class="sub">管理コマンドのショートカット</div></div></div>
+   <div class="notice">安全のため、このデモ画面からDiscord上の操作は実行されません。管理者認証とBot APIを接続してから有効化します。</div>
+   <div class="card"><div class="card-title">Moderation Tools</div><div class="actions"><button class="btn" onclick="demoAction()">BAN</button><button class="btn" onclick="demoAction()">UNBAN</button><button class="btn" onclick="demoAction()">KICK</button><button class="btn" onclick="demoAction()">TIMEOUT</button><button class="btn" onclick="demoAction()">UNTIMEOUT</button><button class="btn" onclick="demoAction()">CLEAR</button><button class="btn" onclick="demoAction()">ROLE ADD / REMOVE</button></div><div class="field"><label>対象ユーザー（Discord ID）</label><input placeholder="例：123456789012345678"></div><div class="field"><label>理由（任意）</label><input placeholder="理由を入力"></div></div>
+  </section>
+  <section class="page hidden" id="settings">
+   <div class="heading"><div><div class="eyebrow">SYSTEM PREFERENCES</div><h1>Settings</h1><div class="sub">ObungBotの基本設定</div></div><button class="btn primary" onclick="alert('設定保存はバックエンド連携後に有効になります')">変更を保存</button></div>
+   <div class="notice">このページのスイッチは見た目の試作用です。Botの設定はまだ変更されません。</div>
+   <div class="card"><div class="card-title">General Settings</div><div class="settings-list">
+    <div class="setting"><div><strong>認証システム</strong><small>ボタンによるメンバー認証</small></div><button class="switch on" aria-label="認証システム"></button></div>
+    <div class="setting"><div><strong>個人ポイントチャンネル</strong><small>メンバーごとの専用チャンネル</small></div><button class="switch on" aria-label="個人ポイントチャンネル"></button></div>
+    <div class="setting"><div><strong>ミッション通知</strong><small>ミッション進捗の通知</small></div><button class="switch on" aria-label="ミッション通知"></button></div>
+    <div class="setting"><div><strong>ルーレット</strong><small>500 ptで利用</small></div><button class="switch on" aria-label="ルーレット"></button></div>
+   </div>
+   <div class="field"><label>Bot Prefix</label><input value="!" readonly></div><div class="field"><label>Bot Name</label><input value="ObungBot" readonly></div></div>
+  </section>
+ </div>
+</main></div>
+<script>
+const pages=[...document.querySelectorAll('.page')], nav=[...document.querySelectorAll('.nav button')];
+function showPage(id){pages.forEach(p=>p.classList.toggle('hidden',p.id!==id));nav.forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('crumb').textContent=id.toUpperCase();document.getElementById('sidebar').classList.remove('open');}
+nav.forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.getElementById('menu').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
+document.querySelectorAll('.switch').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('on')));
+function demoAction(){alert('デモ画面です。Discordへの操作はまだ実行されません。')}
+</script>
+</body></html>
